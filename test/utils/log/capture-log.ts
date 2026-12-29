@@ -15,17 +15,20 @@ export function captureLog(
 	toLog: unknown,
 	level: LogLevel = LogLevel.info,
 	options: Partial<LogSettingsInterface> = {}
-): null|string {
-	options = Object.assign({
-		level: level,
-		shouldWriteTimestamp: false,
-		shouldWriteLogLevel: false,
-	}, options);
+): null | string {
+	options = Object.assign(
+		{
+			level: level,
+			shouldWriteTimestamp: false,
+			shouldWriteLogLevel: false,
+		},
+		options
+	);
 
 	const log: Log = new Log(options);
 
 	let logged = null;
-	log.setWriter(level, (...str) => logged = str.join(''));
+	log.setWriter(level, (...str) => (logged = str.join('')));
 
 	const methodNames = {
 		[LogLevel.fatal]: 'fatal',

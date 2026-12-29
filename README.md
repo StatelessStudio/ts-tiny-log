@@ -41,7 +41,7 @@ Configure the log by creating a new instance. Export this so you can import your
 import { Log } from 'ts-tiny-log';
 
 export const log: Log = new Log({
-	shouldWriteTimestamp: false
+	shouldWriteTimestamp: false,
 });
 ```
 
@@ -59,7 +59,7 @@ import { LogLevel } from 'ts-tiny-log/levels';
 
 export const log: Log = new Log({
 	// Set the level to warn
-	level: LogLevel.warn
+	level: LogLevel.warn,
 });
 
 log.fatal('will be displayed');
@@ -94,7 +94,7 @@ import { Log } from '../src';
 
 export const log: Log = new Log({
 	// Don't write timestamps
-	shouldWriteTimestamp: false
+	shouldWriteTimestamp: false,
 });
 
 log.info('without timestamps');
@@ -122,7 +122,7 @@ import { Log } from '../src';
 
 export const log: Log = new Log({
 	// Don't write log-level
-	shouldWriteLogLevel: false
+	shouldWriteLogLevel: false,
 });
 
 log.info('without log-level');
@@ -150,7 +150,7 @@ import { Log } from '../src';
 
 export const log: Log = new Log({
 	// Add thread id
-	shouldWriteThreadId: true
+	shouldWriteThreadId: true,
 });
 
 log.info('with thread id');
@@ -181,7 +181,7 @@ import { Log } from '../src';
 
 export const log: Log = new Log({
 	// Use square brackets for columns
-	metadataFormat: (str) => `[${str.trim().toUpperCase()}]`
+	metadataFormat: (str) => `[${str.trim().toUpperCase()}]`,
 });
 
 log.info('uppercase with square brackets');
@@ -220,7 +220,7 @@ function streamToFile(...data: any[]): void {
 // Set our custom Log
 export const log: Log = new Log({
 	standardOut: streamToFile,
-	standardError: streamToFile
+	standardError: streamToFile,
 });
 
 log.info('with custom output stream');

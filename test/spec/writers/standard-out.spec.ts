@@ -3,9 +3,7 @@ import { standardOut } from '../../../src/writers';
 
 describe('writers/standardOut', () => {
 	it('calls console.log', () => {
-		const consoleOut = vi
-			.spyOn(console, 'log')
-			.mockImplementation(() => {});
+		const consoleOut = vi.spyOn(console, 'log').mockImplementation(() => {});
 
 		try {
 			expect(standardOut('a', 'b')).toBeUndefined();

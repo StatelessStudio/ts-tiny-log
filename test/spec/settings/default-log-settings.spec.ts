@@ -17,8 +17,7 @@ describe('settings/defaultLogSettings', () => {
 	});
 
 	it('defaults to metadataFormat to columns', () => {
-		expect(defaultLogSettings.metadataFormat('hello'))
-			.toBe('hello |');
+		expect(defaultLogSettings.metadataFormat('hello')).toBe('hello |');
 	});
 
 	it('defaults to standError', () => {

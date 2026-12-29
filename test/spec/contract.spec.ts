@@ -13,7 +13,7 @@ describe('LogContract', () => {
 		info: () => {},
 		debug: () => {},
 		setLevel: (l?: LogLevel) => {},
-		setWriter: (l: LogLevel, w: LogWriter) => {}
+		setWriter: (l: LogLevel, w: LogWriter) => {},
 	};
 
 	it('has a fatal method', () => {

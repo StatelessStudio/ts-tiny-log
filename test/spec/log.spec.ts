@@ -27,7 +27,7 @@ describe('Log', () => {
 		});
 		let logged;
 
-		log.setWriter(LogLevel.fatal, (str) => logged = str);
+		log.setWriter(LogLevel.fatal, (str) => (logged = str));
 
 		log.fatal('test');
 
@@ -39,7 +39,7 @@ describe('Log', () => {
 		let hasLogged = false;
 
 		log.setLevel(LogLevel.none);
-		log.setWriter(LogLevel.fatal, () => hasLogged = true);
+		log.setWriter(LogLevel.fatal, () => (hasLogged = true));
 
 		log.fatal('muted');
 
@@ -74,7 +74,7 @@ describe('Log', () => {
 		const captured = captureLog('test', undefined, {
 			shouldWriteLogLevel: true,
 			// eslint-disable-next-line @typescript-eslint/no-unused-vars
-			metadataFormat: str => 'custom-metadata-format',
+			metadataFormat: (str) => 'custom-metadata-format',
 		});
 
 		expect(captured).toContain('custom-metadata-format');
@@ -84,7 +84,7 @@ describe('Log', () => {
 		const captured = captureLog('test', LogLevel.fatal, {
 			shouldWriteLogLevel: true,
 			shouldWriteTimestamp: false,
-			metadataFormat: str => `${str} |`,
+			metadataFormat: (str) => `${str} |`,
 		});
 
 		assert(captured !== null);
@@ -98,7 +98,7 @@ describe('Log', () => {
 		const captured = captureLog('test', LogLevel.fatal, {
 			shouldWriteLogLevel: false,
 			shouldWriteTimestamp: true,
-			metadataFormat: str => `${str} |`,
+			metadataFormat: (str) => `${str} |`,
 		});
 
 		assert(captured !== null);
@@ -113,7 +113,7 @@ describe('Log', () => {
 			shouldWriteLogLevel: false,
 			shouldWriteTimestamp: false,
 			shouldWriteThreadId: true,
-			metadataFormat: str => `${str} |`,
+			metadataFormat: (str) => `${str} |`,
 		});
 
 		assert(captured !== null);
@@ -128,7 +128,7 @@ describe('Log', () => {
 			shouldWriteTimestamp: false,
 			shouldWriteThreadId: true,
 			threadId: 1234,
-			metadataFormat: str => `${str} |`,
+			metadataFormat: (str) => `${str} |`,
 		});
 
 		assert(captured !== null);
@@ -143,7 +143,7 @@ describe('Log', () => {
 			shouldWriteTimestamp: false,
 			shouldWriteThreadId: true,
 			threadId: 1,
-			metadataFormat: str => `${str} |`,
+			metadataFormat: (str) => `${str} |`,
 		});
 
 		assert(captured !== null);
@@ -156,7 +156,7 @@ describe('Log', () => {
 		const captured = captureLog('test', LogLevel.fatal, {
 			shouldWriteLogLevel: true,
 			shouldWriteTimestamp: true,
-			metadataFormat: str => `${str} |`,
+			metadataFormat: (str) => `${str} |`,
 		});
 
 		assert(captured !== null);

@@ -1,1 +1,1 @@
-export type LogWriter = (...data) => void;
+export type LogWriter = (...data: unknown[]) => void;

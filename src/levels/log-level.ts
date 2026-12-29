@@ -7,7 +7,7 @@ export enum LogLevel {
 	error,
 	warn,
 	info,
-	debug
+	debug,
 }
 
 // Object.keys() on an enum gives both numeric and keys as values,

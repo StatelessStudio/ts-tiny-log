@@ -11,7 +11,7 @@ describe('settings/LogSettingsInterface', () => {
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
 		standardError: (...a) => {},
 		// eslint-disable-next-line @typescript-eslint/no-unused-vars
-		standardOut: (...a) => {}
+		standardOut: (...a) => {},
 	};
 
 	it('has level typed as LogLevel', () => {

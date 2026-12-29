@@ -7,7 +7,7 @@ import { timestampRegex } from '../../utils/regex/timestamp';
 describe('entries/LogEntry', () => {
 	const defaults: LogEntryInterface = {
 		level: LogLevel.info,
-		data: [ 'test' ]
+		data: ['test'],
 	};
 
 	it('takes a LogEntryInterface', () => {
