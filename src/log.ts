@@ -1,4 +1,4 @@
-/* eslint-disable @typescript-eslint/explicit-module-boundary-types */
+ 
 
 import { LogContract } from './contract';
 import { LogEntry, LogEntryInterface } from './entries';

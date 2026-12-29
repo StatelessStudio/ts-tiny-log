@@ -1,2 +1,2 @@
 export { defaultLogSettings } from './default-log-settings';
-export { LogSettingsInterface } from './log-settings-interface';
+export { type LogSettingsInterface } from './log-settings-interface';
