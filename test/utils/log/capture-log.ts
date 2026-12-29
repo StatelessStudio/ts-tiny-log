@@ -12,7 +12,7 @@ import { LogSettingsInterface } from '../../../src/settings';
  * 	logged string
  */
 export function captureLog(
-	toLog: any,
+	toLog: unknown,
 	level: LogLevel = LogLevel.info,
 	options: Partial<LogSettingsInterface> = {}
 ): null|string {
@@ -27,7 +27,17 @@ export function captureLog(
 	let logged = null;
 	log.setWriter(level, (...str) => logged = str.join(''));
 
-	log[LogLevel[level]](toLog);
+	const methodNames = {
+		[LogLevel.fatal]: 'fatal',
+		[LogLevel.error]: 'error',
+		[LogLevel.warn]: 'warn',
+		[LogLevel.info]: 'info',
+		[LogLevel.debug]: 'debug',
+	} as const;
+
+	if (level !== LogLevel.none) {
+		log[methodNames[level]](toLog);
+	}
 
 	return logged;
 }

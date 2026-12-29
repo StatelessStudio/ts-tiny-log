@@ -1,3 +1,4 @@
+import { expect } from 'vitest';
 import { captureLog } from './capture-log';
 import { LogLevel } from '../../../src/levels';
 

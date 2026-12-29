@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import * as settings from '../../../src/settings';
 
 describe('settings/index', () => {

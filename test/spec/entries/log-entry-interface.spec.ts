@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { LogEntryInterface } from '../../../src/entries';
 import { LogLevel } from '../../../src/levels';
 

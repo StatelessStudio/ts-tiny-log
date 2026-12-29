@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { LogLevel, nLogLevels } from '../../../src/levels';
 
 describe('levels/LogLevel', () => {

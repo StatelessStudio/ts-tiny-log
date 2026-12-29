@@ -1,3 +1,4 @@
+import { describe, it, expect, assert } from 'vitest';
 import { LogLevel } from '../../src/levels';
 import { Log } from '../../src/log';
 import { captureLog } from '../utils/log/capture-log';
@@ -42,7 +43,11 @@ describe('Log', () => {
 
 		log.fatal('muted');
 
-		expect(hasLogged).toBeFalse();
+		expect(hasLogged).toBe(false);
+	});
+
+	it('does not capture output when logging is disabled', () => {
+		expect(captureLog('test', LogLevel.none)).toBeNull();
 	});
 
 	it('can log to fatal', () => {
@@ -82,6 +87,7 @@ describe('Log', () => {
 			metadataFormat: str => `${str} |`,
 		});
 
+		assert(captured !== null);
 		const columns = captured.split(' |');
 
 		expect(columns[0]).toBe('fatal');
@@ -95,9 +101,10 @@ describe('Log', () => {
 			metadataFormat: str => `${str} |`,
 		});
 
+		assert(captured !== null);
 		const columns = captured.split(' |');
 
-		expect(timestampRegex.test(columns[0])).toBeTrue();
+		expect(timestampRegex.test(columns[0])).toBe(true);
 		expect(columns[1]).toBe('test');
 	});
 
@@ -109,6 +116,7 @@ describe('Log', () => {
 			metadataFormat: str => `${str} |`,
 		});
 
+		assert(captured !== null);
 		const columns = captured.split(' |');
 
 		expect(columns[0]).toEqual('main\t');
@@ -123,6 +131,7 @@ describe('Log', () => {
 			metadataFormat: str => `${str} |`,
 		});
 
+		assert(captured !== null);
 		const columns = captured.split(' |');
 
 		expect(columns[0]).toEqual('1234\t');
@@ -137,6 +146,7 @@ describe('Log', () => {
 			metadataFormat: str => `${str} |`,
 		});
 
+		assert(captured !== null);
 		const columns = captured.split(' |');
 
 		expect(columns[0]).toEqual('   1\t');
@@ -149,23 +159,16 @@ describe('Log', () => {
 			metadataFormat: str => `${str} |`,
 		});
 
+		assert(captured !== null);
 		const columns = captured.split(' |');
 
-		expect(timestampRegex.test(columns[0])).toBeTrue();
+		expect(timestampRegex.test(columns[0])).toBe(true);
 		expect(columns[1]).toBe('fatal');
 		expect(columns[2]).toBe('test');
 	});
 
 	it('can display error strings', () => {
-		let error: Error;
-
-		try {
-			throw new Error('This is a test error');
-		}
-		catch (e) {
-			error = e;
-		}
-
+		const error = new Error('This is a test error');
 		const captured = captureLog(error);
 
 		expect(captured).toContain('This is a test error');
