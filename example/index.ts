@@ -9,5 +9,5 @@ log.debug('hidden!');
 
 log.setLevel(LogLevel.debug);
 log.debug('shown!', {
-	foo: 'bar'
+	foo: 'bar',
 });

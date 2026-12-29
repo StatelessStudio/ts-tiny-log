@@ -1,5 +1,3 @@
-/* eslint-disable @typescript-eslint/explicit-module-boundary-types */
-
 import { LogContract } from './contract';
 import { LogEntry, LogEntryInterface } from './entries';
 import { LogLevel, nLogLevels, LogLevelMethod } from './levels';
@@ -12,17 +10,17 @@ import { LogWriter } from './writers';
 export class Log implements LogContract {
 	// Options
 	protected settings: LogSettingsInterface = {
-		...defaultLogSettings
+		...defaultLogSettings,
 	};
 
 	// Log writers
 	protected writers: Record<LogLevel, LogWriter> = {
-		0: this.sink,					// none
-		1: this.settings.standardOut,	// fatal
-		2: this.settings.standardOut,	// error
-		3: this.settings.standardOut,	// warn
-		4: this.settings.standardOut,	// info
-		5: this.settings.standardOut,	// debug
+		0: this.sink, // none
+		1: this.settings.standardOut, // fatal
+		2: this.settings.standardOut, // error
+		3: this.settings.standardOut, // warn
+		4: this.settings.standardOut, // info
+		5: this.settings.standardOut, // debug
 	};
 
 	// Original methods store the original level method function, so
@@ -57,18 +55,18 @@ export class Log implements LogContract {
 	 *
 	 * @param level Log level
 	 */
-	public setLevel(level: LogLevel): void {
+	public setLevel(level: LogLevel = 0): void {
 		// Set active levels
-		for (let i = 0; i <= level; i++) {
+		for (let i: LogLevel = 0; i <= level; i++) {
 			// Reset the level method
-			this[LogLevel[i]] = this.originalMethods[i];
+			this[LogLevel[i] as keyof Log] = this.originalMethods[i];
 		}
 
 		// Set inactive levels
 		for (let i = level + 1; i < nLogLevels; i++) {
 			// Set the level method to a sink (for performance - sinked
 			//	level methods will not invoke level checks)
-			this[LogLevel[i]] = this.sink;
+			this[LogLevel[i] as keyof Log] = this.sink;
 		}
 	}
 
@@ -87,7 +85,7 @@ export class Log implements LogContract {
 	 *
 	 * @param data
 	 */
-	public fatal(...data): void {
+	public fatal(...data: unknown[]): void {
 		this.log({
 			level: LogLevel.fatal,
 			data: data,
@@ -99,7 +97,7 @@ export class Log implements LogContract {
 	 *
 	 * @param data
 	 */
-	public error(...data): void {
+	public error(...data: unknown[]): void {
 		this.log({
 			level: LogLevel.error,
 			data: data,
@@ -111,7 +109,7 @@ export class Log implements LogContract {
 	 *
 	 * @param data
 	 */
-	public warn(...data): void {
+	public warn(...data: unknown[]): void {
 		this.log({
 			level: LogLevel.warn,
 			data: data,
@@ -123,7 +121,7 @@ export class Log implements LogContract {
 	 *
 	 * @param data
 	 */
-	public info(...data): void {
+	public info(...data: unknown[]): void {
 		this.log({
 			level: LogLevel.info,
 			data: data,
@@ -135,7 +133,7 @@ export class Log implements LogContract {
 	 *
 	 * @param data
 	 */
-	public debug(...data): void {
+	public debug(...data: unknown[]): void {
 		this.log({
 			level: LogLevel.debug,
 			data: data,
@@ -184,8 +182,7 @@ export class Log implements LogContract {
 	 * @param a
 	 */
 	// eslint-disable-next-line @typescript-eslint/no-unused-vars
-	protected sink(...data): void {
-	}
+	protected sink(...data: unknown[]): void {}
 
 	/**
 	 * Mutator - Prepend the thread id to the log entry
@@ -194,16 +191,12 @@ export class Log implements LogContract {
 	 * @returns line
 	 */
 	protected prependThreadId(line: LogEntry): LogEntry {
-		const tid = this.settings.threadId;
-		const padding =
-			tid < 10 ? '   ' :
-				tid < 100 ? '  ' :
-					tid < 1000 ? ' ' :
-						'';
+		const tid = Number(this.settings.threadId ?? 0);
+		const padding = tid < 10 ? '   ' : tid < 100 ? '  ' : tid < 1000 ? ' ' : '';
 
-		line.data.unshift(this.settings.metadataFormat(
-			tid === 0 ? 'main\t' : (padding + tid + '\t')
-		));
+		line.data.unshift(
+			this.settings.metadataFormat(tid === 0 ? 'main\t' : padding + tid + '\t')
+		);
 
 		return line;
 	}
@@ -245,7 +238,7 @@ export class Log implements LogContract {
 	 * @param data Log arguments
 	 * @returns Stringified log arguments
 	 */
-	protected stringifyAll(data: any[]): any[] {
+	protected stringifyAll(data: unknown[]): unknown[] {
 		for (let i = 0; i < data.length; i++) {
 			data[i] = this.stringifyItem(data[i]);
 		}
@@ -259,7 +252,7 @@ export class Log implements LogContract {
 	 * @param data Log argument
 	 * @returns Returns stringified log argument
 	 */
-	protected stringifyItem(data: any): any {
+	protected stringifyItem(data: unknown): unknown {
 		if (data instanceof Error) {
 			data = this.stringifyError(data);
 		}
@@ -273,7 +266,7 @@ export class Log implements LogContract {
 	 * @param obj Object
 	 * @returns Stringified object
 	 */
-	protected stringifyObject(obj: any): string {
+	protected stringifyObject(obj: unknown): string {
 		return JSON.stringify(obj, null, '\t');
 	}
 
@@ -283,12 +276,11 @@ export class Log implements LogContract {
 	 * @param error Error
 	 * @returns Stringified Error information
 	 */
-	protected stringifyError(error) {
+	protected stringifyError(error: Error) {
 		let output = error.toString() + '\n' + error.stack;
 
 		if ('context' in error) {
-			output += '\n[Error Context]\n' +
-				this.stringifyObject(error['context']);
+			output += '\n[Error Context]\n' + this.stringifyObject(error['context']);
 		}
 
 		return output;

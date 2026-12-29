@@ -1,5 +1,6 @@
 /* eslint-disable @typescript-eslint/no-unused-vars */
 
+import { describe, it, expect } from 'vitest';
 import { LogContract } from '../../src/contract';
 import { LogLevel } from '../../src/levels';
 import { LogWriter } from '../../src/writers';
@@ -12,7 +13,7 @@ describe('LogContract', () => {
 		info: () => {},
 		debug: () => {},
 		setLevel: (l?: LogLevel) => {},
-		setWriter: (l: LogLevel, w: LogWriter) => {}
+		setWriter: (l: LogLevel, w: LogWriter) => {},
 	};
 
 	it('has a fatal method', () => {

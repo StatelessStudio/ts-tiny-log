@@ -19,7 +19,7 @@ export interface LogSettingsInterface {
 	threadId?: number | string;
 
 	// Format of metadata that will be prepended to the line
-	metadataFormat: (string) => string;
+	metadataFormat: (str: string) => string;
 
 	// Standard error stream function
 	standardError: LogWriter;

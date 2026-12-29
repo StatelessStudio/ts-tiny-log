@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { LogLevelMethod } from '../../../src/levels';
 
 describe('levels/LogLevelMethod', () => {

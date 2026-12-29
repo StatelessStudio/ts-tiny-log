@@ -15,5 +15,5 @@ export const defaultLogSettings: LogSettingsInterface = {
 	threadId: threadId,
 	metadataFormat: (str) => `${str} |`,
 	standardError: standardError,
-	standardOut: standardOut
+	standardOut: standardOut,
 };

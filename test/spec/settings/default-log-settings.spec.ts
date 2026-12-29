@@ -1,3 +1,4 @@
+import { describe, it, expect } from 'vitest';
 import { LogLevel } from '../../../src/levels';
 import { defaultLogSettings } from '../../../src/settings';
 import { standardError, standardOut } from '../../../src/writers';
@@ -16,8 +17,7 @@ describe('settings/defaultLogSettings', () => {
 	});
 
 	it('defaults to metadataFormat to columns', () => {
-		expect(defaultLogSettings.metadataFormat('hello'))
-			.toBe('hello |');
+		expect(defaultLogSettings.metadataFormat('hello')).toBe('hello |');
 	});
 
 	it('defaults to standError', () => {

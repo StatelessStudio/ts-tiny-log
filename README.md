@@ -25,8 +25,7 @@ log.debug({ foo: 'bar' });
 
 try {
 	something();
-}
-catch (e) {
+} catch (e) {
 	// error level with an Error variable
 	log.error('Something broke!', e);
 }
@@ -37,15 +36,17 @@ catch (e) {
 Configure the log by creating a new instance. Export this so you can import your custom logger in your application.
 
 `src/log.ts`
+
 ```typescript
 import { Log } from 'ts-tiny-log';
 
 export const log: Log = new Log({
-	shouldWriteTimestamp: false
+	shouldWriteTimestamp: false,
 });
 ```
 
 ### level
+
 Set the level that will be logged. Any level below this will also be logged. For example, setting the level to `warn` means that only `fatal`, `error,` and `warn` entries will be displayed. `info` and `debug` will be ignored.
 
 **Default Value:** `LogLevel.info`
@@ -58,7 +59,7 @@ import { LogLevel } from 'ts-tiny-log/levels';
 
 export const log: Log = new Log({
 	// Set the level to warn
-	level: LogLevel.warn
+	level: LogLevel.warn,
 });
 
 log.fatal('will be displayed');
@@ -69,6 +70,7 @@ log.debug('will be ignored');
 ```
 
 Output:
+
 ```
 2022-01-17T12:59:24.115Z | fatal | will be displayed
 2022-01-17T12:59:24.118Z | error | will be displayed
@@ -78,6 +80,7 @@ Output:
 ---
 
 ### shouldWriteTimestamp
+
 Turn on/off timestamp column per log entry
 
 **Default Value:** `true`
@@ -85,18 +88,20 @@ Turn on/off timestamp column per log entry
 **Example:**
 
 `src/log.ts`
+
 ```typescript
 import { Log } from '../src';
 
 export const log: Log = new Log({
 	// Don't write timestamps
-	shouldWriteTimestamp: false
+	shouldWriteTimestamp: false,
 });
 
 log.info('without timestamps');
 ```
 
 Output:
+
 ```
 info  | without timestamps
 ```
@@ -117,13 +122,14 @@ import { Log } from '../src';
 
 export const log: Log = new Log({
 	// Don't write log-level
-	shouldWriteLogLevel: false
+	shouldWriteLogLevel: false,
 });
 
 log.info('without log-level');
 ```
 
 Output:
+
 ```
 2022-01-17T13:16:50.157Z | without log-level
 ```
@@ -151,6 +157,7 @@ log.info('with thread id');
 ```
 
 Output:
+
 ```
 2022-01-17T13:16:50.157Z | info  | main	| with thread id
 ```
@@ -158,11 +165,13 @@ Output:
 ---
 
 ### metadataFormat
+
 Determines how metadata columns (such as log-level and timestamp) are displayed.
 
 **Default Value:** Piped columns:
+
 ```typescript
-(str) => `${str} |`
+(str) => `${str} |`;
 ```
 
 **Example:**
@@ -172,13 +181,14 @@ import { Log } from '../src';
 
 export const log: Log = new Log({
 	// Use square brackets for columns
-	metadataFormat: str => `[${str.trim().toUpperCase()}]`
+	metadataFormat: (str) => `[${str.trim().toUpperCase()}]`,
 });
 
 log.info('uppercase with square brackets');
 ```
 
 Output:
+
 ```
 [2022-01-17T13:21:15.224Z] [INFO] uppercase with square brackets
 ```
@@ -186,6 +196,7 @@ Output:
 ---
 
 ### standardOut & standardError
+
 Stream log output to a custom function.
 
 **Default value:** stdout (standardOut) and stderr (standardError)
@@ -199,7 +210,7 @@ import { appendFileSync } from 'fs';
 
 /**
  * Our custom streamToFile function
- * 
+ *
  * @param ...data Array of data. Each element in the array is a column of the line.
  */
 function streamToFile(...data: any[]): void {
@@ -216,8 +227,19 @@ log.info('with custom output stream');
 ```
 
 `test.log`:
+
 ```
 2022-01-17T15:34:26.807Z | info  | with custom output stream
 ```
 
 ---
+
+## Contributing
+
+- [Contributing Guide](./CONTRIBUTING.md)
+- [Setup Guide](./docs/contributing/setup.md)
+- [Development Guide](./docs/contributing/development.md)
+
+## License
+
+Licensed under the [MIT](LICENSE.md).

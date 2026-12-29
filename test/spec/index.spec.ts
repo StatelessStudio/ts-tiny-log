@@ -1,5 +1,4 @@
-import 'jasmine';
-
+import { describe, it, expect } from 'vitest';
 import * as index from '../../src';
 
 describe('index', () => {
